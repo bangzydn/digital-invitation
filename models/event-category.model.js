@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 const eventCategorySchema = new Schema({
-    name: {
+    ecat_name: {
         type: String,
         required: true
     },

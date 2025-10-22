@@ -27,7 +27,7 @@ const postEventCategory = async (req, res) => {
     }
 
     // Validate event category name
-    if (typeof name !== 'string' || name.trim() === '') {
+    if (typeof ecat_name !== 'string' || ecat_name.trim() === '') {
         return res.status(400).json({
             success: false,
             message: 'Invalid event category name'
@@ -54,13 +54,13 @@ const postEventCategory = async (req, res) => {
 
 const getEventCategories = async (req, res) => {
     try {
-        const eventCategories = await EventCategory.find({ deleted_at: { $exists: false } }).select('name createdAt updatedAt');
+        const eventCategories = await EventCategory.find({ deleted_at: null }).select('name createdAt updatedAt');
         res.status(200).json({
             success: true,
             message: 'Event categories retrieved successfully',
             data: eventCategories.map(category => ({
                 id: category._id,
-                name: category.name,
+                ecat_name: category.ecat_name,
                 createdAt: category.createdAt,
                 updatedAt: category.updatedAt
             }))
@@ -74,6 +74,7 @@ const getEventCategories = async (req, res) => {
         });
     }
 }
+
 
 const getEventCategoryById = async (req, res) => {
     try {
@@ -89,7 +90,7 @@ const getEventCategoryById = async (req, res) => {
             success: true,
             data: {
                 id: eventCategory._id,
-                name: eventCategory.name,
+                ecat_name: eventCategory.ecat_name,
                 createdAt: eventCategory.createdAt,
                 updatedAt: eventCategory.updatedAt
             }
@@ -116,7 +117,7 @@ const updateEventCategory = async (req, res) => {
             });
         }
 
-        const eventCategory = await EventCategory.findByIdAndUpdate(id, { name }, { new: true });
+        const eventCategory = await EventCategory.findByIdAndUpdate(id, { ecat_name: ecat_name }, { new: true });
 
         if (!eventCategory) {
             return res.status(404).json({

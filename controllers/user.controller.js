@@ -153,7 +153,7 @@ const getUser = async (req, res) => {
         const skip = (page - 1) * limit;
 
         // Get users with pagination
-        const users = await User.find({deleted_at: { $exists: false }})
+        const users = await User.find({ deleted_at: null })
             .select('username email role_id createdAt updatedAt') // Only select needed fields
             .limit(limit)
             .skip(skip)

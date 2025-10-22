@@ -47,7 +47,7 @@ const postRole = async (req, res) => {
 
 const getRole = async (req, res) => {
     try {
-        const roles = await Role.find({deleted_at: { $exists: false }});
+        const roles = await Role.find({ deleted_at: null }).select('-deleted_at'); // exclude field deleted_at
         res.status(200).json({
             success: true,
             data: roles
@@ -60,6 +60,7 @@ const getRole = async (req, res) => {
         });
     }
 }
+
 
 const getRoleById = async (req, res) => {
     try {
